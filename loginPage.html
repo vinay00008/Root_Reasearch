@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+  <div class="section">
+    <!-- Form Part -->
+    <div class="form-box">
+      <button class="close-btn" onclick="closeForm()">X</button>
+
+      <div class="button-box">
+        <div id="btn"></div>
+        <button type="button" class="toggle-btn" onclick="login()">Login</button>
+        <button type="button" class="toggle-btn" onclick="register()">Register</button>
+      </div>
+
+      <div class="social-icons">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+      </div>
+      <form id="login" class="input-group">
+        <input type="text" class="input-field" placeholder="User Id" name="username" required>
+        <input type="password" class="input-field" placeholder="Enter Password" name="password" required>
+        <input type="checkbox" class="check-box"><span>Remember Password</span>
+        <button type="submit" class="submit-btn">Log in</button>
+        <p style="margin-top: 10px;">
+          <a href="/Public/forgot-password.html" style="text-decoration: none; color: #007bff;">Forgot Password?</a>
+        </p>
+        
+      </form>
+      
+      <form id="register" class="input-group">
+        <input type="text" class="input-field" placeholder="User Id" name="username" required>
+        <input type="email" class="input-field" placeholder="Email Id" name="email" required>
+        <input type="password" class="input-field" placeholder="Enter Password" name="password" required>
+        <input type="checkbox" class="check-box"><span>I agree to the terms & condition</span>
+        <button type="submit" class="submit-btn">Register</button>
+      </form>
+      
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

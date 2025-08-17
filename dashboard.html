@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Root & Research</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .dashboard {
+        padding: 2rem;
+        color: var(--white);
+        text-align: center;
+      }
+      .dashboard h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .logout-btn {
+        padding: 10px 20px;
+        background: var(--secondary-color);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .logout-btn:hover {
+        background: var(--secondary-color-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__logo">
+        <a href="/"><img src="img/Black and Green Flat Illustrated Organic Cosmetics Logo (2).png" alt="logo" /></a>
+      </div>
+      <ul class="nav__links">
+        <li class="link"><a href="/Public/index.html">Home</a></li>
+        <li class="link"><a href="#">Plant Care</a></li>
+        <li class="link"><a href="#">Research</a></li>
+        <li class="link"><a href="#">Database</a></li>
+        <li class="link"><a href="#">Community</a></li>
+      </ul>
+      <div id="user-section"></div>
+    </nav>
+
+    <div class="dashboard">
+      <h1>Welcome, <span id="username">User</span>! 🌿</h1>
+      <p>Ready to dig into your dashboard and grow your green world?</p>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        if (!user) {
+          alert("Please login first");
+          window.location.href = "/index.html";
+          return;
+        }
+
+        document.getElementById("username").textContent = user.username;
+
+        // Optional: show profile info on navbar
+        const userSection = document.getElementById("user-section");
+        userSection.innerHTML = `
+          <div class="user-profile">
+            <span style="color:white; margin-right:10px;">Hi, ${user.username}</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        `;
+      });
+
+      function logout() {
+        localStorage.removeItem("user");
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
